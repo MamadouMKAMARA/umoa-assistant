@@ -1,0 +1,48 @@
+{
+  "reponse": {
+    "n_questions": 30,
+    "a_refuser": 2,
+    "refus_corrects": 2,
+    "refus_a_tort": 2,
+    "reponses_a_tort": 0,
+    "refus_par_motif": {
+      "abstention du LLM": 3,
+      "citations invalides": 1
+    },
+    "refus_corrects_par_motif": {
+      "abstention du LLM": 2
+    },
+    "marqueurs_emis": 43,
+    "marqueurs_valides": 42,
+    "part_citations_valides": 0.9767441860465116,
+    "generation_ms": {
+      "median": 2178.00323641859,
+      "p95": 6521.818270906806
+    },
+    "sources_citees": 32,
+    "sources_exactes": 22,
+    "part_citations_exactes": 0.6875,
+    "abroge_non_signale": 0,
+    "reponses_mixtes": 2
+  },
+  "latency_ms": {
+    "dense": {
+      "p50": 29.6075027436018,
+      "p95": 63.97064682096243,
+      "n": 30
+    },
+    "generation": {
+      "p50": 2178.00323641859,
+      "p95": 6521.818270906806,
+      "n": 30
+    }
+  },
+  "machine": {
+    "cpu_model": "",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "memory_gb": 125.2,
+    "os": "Linux-6.12.0-211.74.1.el10_2.x86_64-x86_64-with-glibc2.39",
+    "ollama_version": "0.40.16",
+    "python_version": "3.13.18"
+  }
+}

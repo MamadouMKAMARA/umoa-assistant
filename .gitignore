@@ -1,0 +1,52 @@
+# Corpus : on versionne l'inventaire, pas les fichiers
+corpus/raw/*
+!corpus/raw/.gitkeep
+corpus/processed/*
+!corpus/processed/.gitkeep
+
+# PDF : lus en local, jamais versionnés (liens dans docs/lectures.md)
+*.pdf
+
+# Index, modèles, traces générées
+indexes/
+models/
+cache/
+experiments/*/per_question.csv
+experiments/*/traces.jsonl
+traces/
+
+# Secrets
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+*.log
+
+# Éditeurs
+.vscode/
+.idea/
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Statistiques de la BCEAO : bruts et bases générés (les listes versionnées restent)
+corpus/stats/raw/
+corpus/stats/*.sqlite
+corpus/stats/*.npz
+
+# Essais intermédiaires du 25 décembre 2026
+experiments/audit*-*/

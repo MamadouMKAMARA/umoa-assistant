@@ -1,0 +1,42 @@
+# CI : une seule commande de contrôle (scripts/check.py : ruff épinglé + pytest sur CPU),
+# plus le contrôle des fichiers versionnés et des messages de commit (règles 4 et 12).
+# Les tests marqués `ollama` et `reranker` sont écartés. Le corpus et les modèles ne sont
+# pas versionnés : les tests qui en ont besoin sont sautés, et leur nombre est affiché.
+name: CI
+
+on:
+  push:  # toutes les branches : une branche jetable déclenche aussi la CI
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # historique complet : le contrôle des messages lit base..HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Fichiers versionnés et messages de commit (règles 4 et 12)
+        run: |
+          BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
+          python scripts/check_repo.py --base "$BASE"
+      - name: Installer Tesseract et son modèle français
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-fra
+      # Version CPU avant le reste : requirements.txt la trouve alors déjà en place.
+      - name: Installer torch CPU
+        run: pip install "torch==2.12.0" --index-url https://download.pytorch.org/whl/cpu
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+      - name: Contrôle (linter épinglé et tests)
+        run: python scripts/check.py

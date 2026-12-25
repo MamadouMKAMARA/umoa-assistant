@@ -1,0 +1,39 @@
+{
+  "essai": true,
+  "mention": "essai, pas un résultat",
+  "questions": 4,
+  "global": {
+    "exactes": "2 sur 4",
+    "fausses": "0 sur 4",
+    "refus_a_tort": "2 sur 4",
+    "refus_corrects": "0 sur 0",
+    "refus_mauvais_motif": "0 sur 0",
+    "reponses_a_refuser": "0 sur 0"
+  },
+  "par_type": {
+    "valeur": {
+      "exactes": "1 sur 2",
+      "fausses": "0 sur 2",
+      "refus_a_tort": "1 sur 2",
+      "refus_corrects": "0 sur 0",
+      "refus_mauvais_motif": "0 sur 0",
+      "reponses_a_refuser": "0 sur 0"
+    },
+    "comparaison": {
+      "exactes": "0 sur 1",
+      "fausses": "0 sur 1",
+      "refus_a_tort": "1 sur 1",
+      "refus_corrects": "0 sur 0",
+      "refus_mauvais_motif": "0 sur 0",
+      "reponses_a_refuser": "0 sur 0"
+    },
+    "evolution": {
+      "exactes": "1 sur 1",
+      "fausses": "0 sur 1",
+      "refus_a_tort": "0 sur 1",
+      "refus_corrects": "0 sur 0",
+      "refus_mauvais_motif": "0 sur 0",
+      "reponses_a_refuser": "0 sur 0"
+    }
+  }
+}

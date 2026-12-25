@@ -1,0 +1,38 @@
+run_id: baseline-naive
+date: '2026-11-07'
+hypothesis: 'Découpage et recherche dense triviaux : recall@10 entre 0,60 et 0,66,
+  MRR ≈ 0,60 ; simple ≈ 0,73, multi-textes < 0,58'
+git_commit: 35fb542
+git_dirty: false
+questions: eval/questions.csv
+questions_sha: 0699aea877c8ffafbe32c8dad2a99c49c27e6c38d6ff8f2ad4226428826005c3
+corpus:
+- LBC-01
+- LBC-02
+- LBC-03
+- LBC-04
+- LBC-05
+- LBC-06
+corpus_sha:
+  LBC-01: d703afb5fa5ae6d978ee22cba29f89ade3f9af87815a8a732bdc449ed14ac64b
+  LBC-02: ef4bf7476c562a887c357133dc7f9cc5ed187bbabd3bab7ccecd8ce07afad925
+  LBC-03: 07abe4697a87216fd596ac80af287fb3cc293d8b7c67e0692b7db4e65e626ca8
+  LBC-04: aaea3b2e09d7d897c7519d8bcaba771dbaba499cd467bb23b014c4d5c2d444f5
+  LBC-05: b777cdb26d48aecad307427b3374b67aa4bd4ba247907721b042a34fd8fccc9b
+  LBC-06: 8917232c85e228e293fb337ba27fd63f777ee8771d927cb3c8f865234fcb942a
+extraction:
+  tool: pymupdf
+  pymupdf: '2.1'
+  ocr: tesseract 5.5.4
+  min_chars: 50
+chunking:
+  strategy: fixed
+  size: 1000
+  overlap: 200
+retrieval:
+  type: dense
+  embedding_model: bge-m3
+  embedding_digest: 7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab
+  k: 10
+reranker: none
+generation: none

@@ -1,0 +1,14 @@
+llm: ollama
+modele: qwen2.5:3b
+empreinte_modele: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+empreinte_base: c7a4cae359fa5b5cbbe3fd7b15759e9e56b53df86cad53cb905d140ff55a258f
+date_extraction: '2026-12-25'
+version_consigne: 842a17afb89100c28a58ccc89bd5b85efb89ad8b3e8c9b586ed13adb359013c0
+commit: 40d505c
+depot_modifie: false
+essai: true
+ids:
+- S001
+- S006
+- S010
+- S015

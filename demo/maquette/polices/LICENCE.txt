@@ -1,0 +1,5 @@
+PT Sans, PT Sans Narrow, PT Serif. Copyright 2009 ParaType Ltd. All rights reserved.
+
+ParaType Ltd grants you the right to use, copy, modify this font and distribute modified and unmodified copies of the font by any means, including placing on Web servers for free downloading, embedding in documents and Web pages, bundling with commercial and non commercial products, if it does not conflict with the ParaType Free Font License placed on www.paratype.com/public/pt_openlicense_eng.asp.
+
+(Texte copié du champ « licence » des fichiers installés sur macOS. Fichiers réduits aux caractères utiles et convertis en WOFF2. La page de licence de ParaType reste à lire avant une mise en ligne publique.)

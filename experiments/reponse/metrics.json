@@ -1,0 +1,24 @@
+{
+  "reponse": {
+    "n_questions": 30,
+    "a_refuser": 2,
+    "refus_corrects": 2,
+    "refus_a_tort": 10,
+    "reponses_a_tort": 0,
+    "refus_par_motif": {
+      "réponse vide": 6,
+      "citations invalides": 1,
+      "abstention du LLM": 5
+    },
+    "refus_corrects_par_motif": {
+      "abstention du LLM": 2
+    },
+    "marqueurs_emis": 31,
+    "marqueurs_valides": 31,
+    "part_citations_valides": 1.0,
+    "generation_ms": {
+      "median": 21244.939937489107,
+      "p95": 40434.739125019405
+    }
+  }
+}

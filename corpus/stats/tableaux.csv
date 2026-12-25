@@ -1,0 +1,20 @@
+id,code,titre,frequence,debut,fin,lot
+21,TAUXINFL_A,Taux d'inflation en moyenne annuelle,annuelle,2000,2026,1
+3,PIBN,PIB et ses emplois en valeur nominale,annuelle,2000,2026,1
+17,PIBC,"PIB et ses emplois à prix constants, base 100 = 2008",annuelle,2000,2026,1
+39,IMECO,Principaux indicateurs macroéconomiques,annuelle,2000,2026,1
+36,IMF,Indicateurs de la microfinance,annuelle,2000,2026,1
+37,IIF,Indicateurs de l'inclusion financière,annuelle,2000,2026,1
+30,TC_A,Taux de change annuel,annuelle,2000,2026,1
+38,DPE,Dette publique extérieure,annuelle,2000,2026,1
+14,MGR,Marge globale et ratios caractéristiques des banques,annuelle,2000,2026,1
+31,MMI,Marché monétaire et interbancaire de l'Union,mensuelle,2015,2026,1
+29,TC_M,Taux de change mensuel,mensuelle,2015,2026,1
+22,TAUXINFL_M,Taux d'inflation en glissement annuel,mensuelle,2015,2026,1
+5,IHPC,Indice des prix à la consommation annuel,annuelle,2000,2026,2
+2,TOFE,Tableau des opérations financières de l'État,annuelle,2000,2026,2
+18,BDP6,"Balance des paiements, 6e édition",annuelle,2000,2026,2
+46,PEG,Position extérieure globale,annuelle,2000,2026,2
+48,AM_A,Agrégats de monnaie,annuelle,2000,2026,2
+47,CSCR_A,"Crédit sectoriel de la centrale des risques, annuel",annuelle,2000,2026,2
+35,TIB,Taux d'intérêt des banques,mensuelle,2015,2026,2

@@ -1,0 +1,30 @@
+run_id: reponse
+date: '2026-12-18'
+hypothesis: Prédiction sautée à la demande de l'utilisateur (notes/predictions.md,
+  2026-12-18)
+git_commit: f3f43b0
+git_dirty: true
+questions: eval/questions.csv
+questions_sha: 0699aea877c8ffafbe32c8dad2a99c49c27e6c38d6ff8f2ad4226428826005c3
+inventory_sha: d4eed050c3eaf4b5dae58c1fa44d606f4d40a0fa08825f1b612959b99d422372
+index_sha: null
+embedding_model: null
+embedding_digest: null
+pipeline:
+  retrievers:
+  - dense
+  fusion: none
+  reranker: none
+llm_model: qwen2.5:3b
+llm_options:
+  temperature: 0
+  num_ctx: 8192
+prompt_sha: 3ae47a3143f47f067585731489fcec7332300cf394148846ab67faeb014637ea
+index: bge-m3-dispositions-nettoyage
+k: 5
+refusal:
+  threshold: 0.5
+  provisoire: true
+  rule: refus si le meilleur score de la dernière étape est strictement sous le seuil
+    ; seuil = plus petit meilleur score des questions qui ont une réponse, moins 0,01,
+    arrondi vers le bas au centième

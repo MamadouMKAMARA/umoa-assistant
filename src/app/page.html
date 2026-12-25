@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistant réglementaire UMOA</title>
+<style>
+@font-face{font-family:"Outil UMOA";font-weight:400;font-display:swap;src:url(/polices/sans-400.woff2) format("woff2")}
+@font-face{font-family:"Outil UMOA";font-weight:700;font-display:swap;src:url(/polices/sans-700.woff2) format("woff2")}
+@font-face{font-family:"Loi UMOA";font-weight:400;font-display:swap;src:url(/polices/serif-400.woff2) format("woff2")}
+@font-face{font-family:"Loi UMOA";font-weight:700;font-display:swap;src:url(/polices/serif-700.woff2) format("woff2")}
+/* Direction A de demo/DESIGN.md : toile verte, buvard rose, feuilles blanches. Serif = la loi. Sans = l'outil. */
+:root{--toile:#14453C;--buvard:#F1C4BC;--pale:#FBEDE9;--filet:#E3C3BB;--feuille:#FFFFFF;--encre:#1A2421;--doux:#4D3B38;--jaune:#FFE04A;--rouge:#8E1B2C;
+--loi:"Loi UMOA","PT Serif",Georgia,serif;--outil:"Outil UMOA","PT Sans","Trebuchet MS",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--encre);font:17px/1.45 var(--outil);overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}h1,h2,h3{line-height:1.2;text-wrap:balance}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.75}
+:focus-visible{outline:3px solid #0B4FC4;outline-offset:2px}
+.bande{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;background:var(--toile);color:var(--feuille);padding:12px 24px;font-weight:700}
+.bande a{color:inherit;text-decoration:none}.bande a:hover{text-decoration:underline}.bande :focus-visible{outline-color:var(--jaune)}
+/* Une question posée : la réponse remonte sous le champ ; le nom, en haut, ramène à l'accueil. */
+.lu .exemples,.lu .etiq h1{display:none}.lu .etiq{padding:12px}.lu .haut{padding-bottom:12px}
+.haut{background:var(--toile);color:var(--feuille);padding:8px 16px 28px}
+.haut :focus-visible{outline-color:var(--jaune)}
+.etiq{max-width:860px;margin:0 auto;background:var(--feuille);color:var(--encre);padding:24px}
+.etiq :focus-visible{outline-color:#0B4FC4}
+.etiq h1{font:700 34px/1.08 var(--loi);letter-spacing:-.02em;margin-bottom:14px}
+form{display:flex;flex-wrap:wrap;border:3px solid var(--encre)}
+textarea{flex:1 1 260px;min-width:0;border:0;padding:12px 14px;font-size:19px;line-height:1.35;background:var(--feuille);resize:none;overflow:hidden}
+form button{border:0;background:var(--jaune);font-weight:700;padding:12px 8px;flex:0 0 180px}
+.exemples{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.exemples button{width:100%;height:100%;text-align:left;background:var(--feuille);border:1px solid var(--filet);padding:8px 12px;font:16px/1.35 var(--loi)}
+.exemples button:hover,.propositions button:hover{background:var(--jaune)}
+.exemples small{display:block;font:700 14px/1.3 var(--outil);color:var(--doux)}
+main{max-width:860px;margin:0 auto;padding:16px}
+.avis{border-left:4px solid var(--rouge);background:var(--feuille);padding:10px 14px;margin-bottom:12px}
+.avis:empty{display:none}
+.attente{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--jaune);padding:12px 16px;font-weight:700}
+.attente[hidden]{display:none}
+.attente button{border:2px solid var(--encre);background:var(--feuille);padding:6px 14px;font-weight:700}
+.entete{color:var(--doux);font-size:16px;margin:6px 0 12px}
+.feuille{background:var(--feuille);box-shadow:0 0 0 1px var(--filet);padding:22px 28px;margin-bottom:16px}
+.feuille h2{font-size:20px;color:var(--toile);border-bottom:2px solid var(--encre);padding-bottom:8px;margin-bottom:12px}
+.feuille h3{font-size:16px;margin:16px 0 6px}
+.transmise{border-left:3px solid var(--filet);padding-left:10px;color:var(--doux);font-size:16px;margin-bottom:12px}
+.reponse{font-size:23px;line-height:1.35}.reponse+.reponse{margin-top:6px}
+.renvoi{display:inline-block;background:var(--jaune);font:700 15px/1.5 var(--outil);padding:0 6px;margin-left:6px}
+.alerte{color:var(--rouge);font-weight:700;margin-top:8px}
+.tete{border:2px solid var(--rouge);padding:8px 12px;margin:0 0 12px;font-size:19px}
+.sans-source,.abroge.renvoi{display:inline-block;background:var(--rouge);color:var(--feuille);font:700 15px/1.5 var(--outil);padding:0 6px;margin-left:6px}
+.article{white-space:pre-line;font-family:var(--loi);color:var(--encre);margin-top:6px}mark{background:var(--jaune);color:var(--encre)}
+.refus .motif{font:700 28px/1.2 var(--loi);color:var(--rouge);margin-bottom:8px}
+.source{font-size:16px;color:var(--doux);border-top:1px solid var(--filet);padding-top:8px;margin-top:10px}
+.statut{font-weight:700;color:var(--toile)}.statut.abroge{color:var(--rouge)}
+.extrait{font-family:var(--loi);color:var(--encre);margin-top:4px}
+.propositions button{display:block;width:100%;text-align:left;background:var(--feuille);border:2px solid var(--encre);padding:10px 14px;margin-bottom:8px}
+details{margin-top:14px;font-size:16px}summary{cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+pre{white-space:pre-wrap;background:var(--pale);padding:10px;margin:6px 0;font-size:14px}
+.vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:8px 16px 32px;font-size:15px;color:var(--doux)}footer p{margin-top:4px}
+@media(max-width:560px){form button{flex:1 0 100%}.bande{padding:10px 16px;font-size:15px}.haut{padding:0 10px 16px}.etiq{padding:16px 14px}.etiq h1{font-size:28px}.exemples{grid-template-columns:minmax(0,1fr)}.feuille{padding:16px}.reponse{font-size:20px}.refus .motif{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+<p class="bande"><a href="/">Assistant réglementaire UMOA</a><span>Projet personnel, non officiel</span></p>
+<div class="haut"><div class="etiq">
+<h1>Posez la question, lisez la source.</h1>
+<form id="formulaire" role="search" novalidate>
+<label class="vh" for="question">Votre question</label>
+<textarea id="question" rows="1" maxlength="1000" autocomplete="off" placeholder="Votre question"></textarea>
+<button id="envoyer">Demander</button>
+</form>
+<ul class="exemples" aria-label="Exemples">
+<li><button type="button" class="exemple"><small>Un texte</small><span>Dans quel délai une banque doit-elle transmettre son rapport annuel sur son dispositif de lutte contre le blanchiment, et à qui ?</span></button></li>
+<li><button type="button" class="exemple"><small>Un chiffre</small><span>Quel a été le taux d'inflation moyen au Sénégal en 2023 ?</span></button></li>
+<li><button type="button" class="exemple"><small>Les deux</small><span>Combien de déposants comptait la microfinance au Mali en 2022, et quel est le délai pour transmettre le rapport annuel de lutte contre le blanchiment ?</span></button></li>
+<li><button type="button" class="exemple"><small>Un refus</small><span>Quel est le taux de chômage au Mali en 2022 ?</span></button></li>
+</ul>
+</div></div>
+</header>
+<main>
+<div class="avis" id="avis"></div>
+<div class="attente" id="attente" hidden><span>Recherche en cours. Une réponse rédigée peut prendre une minute.</span><button type="button" id="annuler">Annuler</button></div>
+<p class="vh" role="status" id="annonce"></p>
+<section id="reponse" aria-live="polite" aria-label="Réponse"></section>
+</main>
+<footer>
+<p>Cet outil peut se tromper ou refuser à tort. Il ne remplace pas un avis juridique et n’engage aucune institution.</p>
+<p>UMOA : Union monétaire ouest-africaine. UEMOA : Union économique et monétaire ouest-africaine. BCEAO : Banque centrale des États de l’Afrique de l’Ouest. PIB : produit intérieur brut. IPC : indice des prix à la consommation. FCFA : franc CFA. SQL : langage des requêtes sur une base de données.</p>
+</footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const champ = $("question"), zone = $("reponse"), attente = $("attente"), annonce = $("annonce");
+let enCours = null;
+
+// Tout ce qui vient d'une donnée est écrit avec textContent : rien n'est lu comme du HTML.
+function bloc(parent, balise, texte, classe) {
+  const n = document.createElement(balise);
+  if (texte !== undefined && texte !== null) n.textContent = texte;
+  if (classe) n.className = classe;
+  parent.append(n);
+  return n;
+}
+
+function bloquer(oui) {
+  for (const b of document.querySelectorAll("#envoyer,.exemple,.propositions button")) b.disabled = oui;
+  attente.hidden = !oui;
+}
+
+function dire(message) {
+  zone.replaceChildren();
+  bloc(zone, "p", message, "avis");
+}
+
+function echec(message, carte) {
+  if (!carte) return dire(message);
+  zone.prepend(bloc(zone, "p", message, "avis echec"));
+}
+
+function renvoi(ligne, p, reference) {
+  const abroge = p.sources.some(s => s.reference === reference && s.abroge);
+  bloc(ligne, "span", abroge ? reference + " · abrogé" : reference, abroge ? "renvoi abroge" : "renvoi");
+}
+
+function article(parent, s) {
+  if (!s.article.length) return;
+  const volet = bloc(parent, "details");
+  volet.open = s.ouvert;
+  bloc(volet, "summary", "Lire l'article entier");
+  const texte = bloc(volet, "p", null, "article");
+  for (const [morceau, surligne] of s.article) {
+    if (surligne) bloc(texte, "mark", morceau);
+    else texte.append(document.createTextNode(morceau));
+  }
+}
+
+function partie(p, parent) {
+  const f = bloc(parent, "article", null, p.refus ? "feuille refus" : "feuille " + p.module);
+  bloc(f, "h2", p.titre);
+  if (p.transmise !== null) bloc(f, "p", "Question transmise : " + p.transmise, "transmise");
+  if (p.alerte_tete) bloc(f, "p", p.alerte_tete, "alerte tete");
+  if (p.refus) {
+    bloc(f, "p", "Pas de réponse");
+    bloc(f, "p", p.motif, "motif");
+  }
+  for (const ligne of p.paragraphes) bloc(f, "p", ligne, "reponse");
+  for (const a of p.affirmations) {
+    const ligne = bloc(f, "p", a.texte, "reponse");
+    for (const r of a.renvois) renvoi(ligne, p, r);
+    if (!a.renvois.length) bloc(ligne, "span", "sans source", "sans-source");
+  }
+  if (!p.refus && p.module === "textes" && !p.affirmations.length)
+    bloc(f, "p", "Passages trouvés (sans modèle : aucune réponse rédigée).", "reponse");
+  for (const a of p.alertes) bloc(f, "p", a, "alerte");
+  if (p.source_chiffres) bloc(f, "p", p.source_chiffres, "source");
+  if (p.sources.length) bloc(f, "h3", p.affirmations.length ? "Articles cités" : "Articles trouvés");
+  for (const s of p.sources) {
+    const d = bloc(f, "div", null, "source");
+    const tete = bloc(d, "p", s.reference + " : ");
+    bloc(tete, "span", s.statut, s.abroge ? "statut abroge" : "statut");
+    bloc(d, "p", s.titre);
+    bloc(d, "p", s.extrait, "extrait");
+    article(d, s);
+  }
+  if (p.propositions.length) {
+    bloc(f, "h3", "Vouliez-vous demander l'une de ces questions ?");
+    const liste = bloc(f, "ul", null, "propositions");
+    for (const q of p.propositions) {
+      const b = bloc(bloc(liste, "li"), "button", q);
+      b.type = "button";
+      b.addEventListener("click", () => demander(q, f));
+    }
+  }
+  return f;
+}
+
+function details(f, p, raisons) {
+  if (!p.sql && !p.details.length && !raisons.length) return;
+  const det = bloc(f, "details");
+  bloc(det, "summary", "Détails");
+  for (const r of raisons) bloc(det, "p", r);
+  for (const t of p.details) bloc(det, "p", t);
+  if (p.sql) { bloc(det, "h3", "Requête SQL"); bloc(det, "pre", p.sql); }
+}
+
+function afficher(d) {
+  zone.replaceChildren();
+  bloc(zone, "p", "Question : " + d.question + " (" + d.duree + ")", "entete");
+  d.parties.forEach((p, i) => details(partie(p, zone), p, i ? [] : d.raisons));
+}
+
+// Série choisie : seule la partie des chiffres est remplacée, le reste de la réponse reste à l'écran.
+function remplacer(carte, d) {
+  const p = d.parties[0];
+  p.transmise = d.question;
+  const neuve = partie(p, zone);
+  details(neuve, p, d.raisons);
+  carte.replaceWith(neuve);
+}
+
+function ajuster() {
+  champ.style.height = "auto";
+  champ.style.height = champ.scrollHeight + "px";
+}
+
+async function demander(question, carte) {
+  if (enCours) return;
+  const demande = question.replace(/\s*\n\s*/g, " ").trim();
+  if (!demande) { dire("Écrivez une question."); annonce.textContent = "Erreur."; champ.focus(); return; }
+  const moi = enCours = new AbortController();
+  if (!carte) {
+    champ.value = demande;
+    document.body.classList.add("lu");
+    ajuster();
+    scrollTo(0, 0);
+    zone.replaceChildren();
+  }
+  for (const ancien of zone.querySelectorAll(".echec")) ancien.remove();
+  bloquer(true);
+  annonce.textContent = "Recherche en cours.";
+  try {
+    const r = await fetch("/question", {method: "POST", signal: moi.signal,
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question: demande, serie_choisie: !!carte})});
+    const d = await r.json();
+    if (!r.ok) { echec(d.erreur, carte); annonce.textContent = "Erreur : " + d.erreur; }
+    else {
+      if (carte) remplacer(carte, d); else afficher(d);
+      annonce.textContent = "Réponse affichée.";
+    }
+  } catch (e) {
+    const annulee = e.name === "AbortError";
+    echec(annulee
+      ? "Demande annulée à l'écran. L'outil finit le calcul en cours avant d'accepter une autre question."
+      : "L'application ne répond pas. Vérifiez qu'elle est toujours lancée.", carte);
+    annonce.textContent = annulee ? "Demande annulée." : "Erreur : l'application ne répond pas.";
+  }
+  enCours = null;
+  bloquer(false);
+  champ.focus({preventScroll: true});
+}
+
+champ.addEventListener("input", ajuster);
+champ.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
+  e.preventDefault();
+  demander(champ.value);
+});
+$("formulaire").addEventListener("submit", e => { e.preventDefault(); demander(champ.value); });
+$("annuler").addEventListener("click", () => enCours && enCours.abort());
+for (const b of document.querySelectorAll(".exemple"))
+  b.addEventListener("click", () => demander(b.querySelector("span").textContent));
+fetch("/etat").then(r => r.json()).then(d => { for (const a of d.avis) bloc($("avis"), "p", a); }).catch(() => {});
+</script>
+</body>
+</html>

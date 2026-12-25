@@ -1,0 +1,6 @@
+#!/bin/sh
+# Règle 12 du projet : refuse tout message de commit qui attribue le travail à Claude ou Anthropic.
+if grep -qiE 'co-authored-by:[[:space:]]*claude|generated with \[?claude code|noreply@anthropic\.com' "$1"; then
+  echo "Commit refusé (règle 12) : retire la ligne d'attribution à Claude du message." >&2
+  exit 1
+fi

@@ -1,0 +1,29 @@
+run_id: reponse-3b-contraint-cluster
+date: '2026-12-22'
+hypothesis: Prédiction sautée par l utilisateur (tickets 07 et 09, notes/predictions.md)
+git_commit: a9f2040
+git_dirty: false
+questions: eval/questions.csv
+questions_sha: b25b9d41a920fdc111c105a6d895e437d32786add6b34425fc5399822b2cb2c3
+inventory_sha: d4eed050c3eaf4b5dae58c1fa44d606f4d40a0fa08825f1b612959b99d422372
+index_sha: 8d5f07fc28f552d291e56280acf3f8738d687cb73d26b9a0403a48b360423466
+embedding_model: bge-m3
+embedding_digest: 7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab
+pipeline:
+  retrievers:
+  - dense
+  fusion: none
+  reranker: none
+llm_model: qwen2.5:3b
+llm_options:
+  temperature: 0
+  num_ctx: 8192
+output_format: json-contraint
+prompt_sha: 68cb7254d22fb12971b5b77bc4f3ed8c1d6741ece3b1ed3ba20d13b5fc010e6f
+index: bge-m3-dispositions-nettoyage
+k: 5
+refusal:
+  threshold: 0.5
+  provisoire: true
+  rule: refus si le meilleur score de la dernière étape est strictement sous le seuil
+jeu: reglage

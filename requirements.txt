@@ -1,0 +1,12 @@
+# Dépendances Python du projet, installées dans .venv (Python 3.13).
+# Installation : python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
+# Outils hors Python : Tesseract 5.5 + modèle fra (OCR), Ollama + bge-m3 et qwen2.5:3b (voir D-012).
+pymupdf==2.1      # lecture des PDF, appel de Tesseract pour les pages scannées
+numpy==2.5.4      # matrice des embeddings, similarité cosinus
+ollama==0.6.3     # client Python du serveur Ollama (embeddings et LLM)
+PyYAML==6.0.3     # config.yaml des runs d'expérience
+pytest==9.2.0     # tests
+ruff==0.15.2          # linter épinglé (pyproject.toml, scripts/check.py)
+torch==2.12.0         # calcul du reranker (GPU du M1 via MPS), D-018 et ticket 08 de la phase 2
+transformers==5.23.0  # chargement du cross-encodeur bge-reranker-v2-m3 et de son tokenizer
+sqlglot==30.30.0      # arbre syntaxique des requêtes SQL, vérificateur de la phase 4 (D-058) ; licence MIT

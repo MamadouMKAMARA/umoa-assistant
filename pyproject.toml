@@ -1,0 +1,20 @@
+[project]
+name = "bceao-assistant"
+version = "0.1.0"
+description = "Assistant réglementaire UMOA : RAG sur la réglementation LBC/FT"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+# La racine du dépôt est ajoutée au chemin d'import : les tests importent `src.…`.
+pythonpath = ["."]
+testpaths = ["tests"]
+# Avertissement interne à PyMuPDF (liaisons SWIG), sans effet sur le projet.
+filterwarnings = ["ignore:builtin type swig:DeprecationWarning"]
+markers = [
+    "ollama: test qui appelle le serveur Ollama local (sauté s'il ne répond pas)",
+    "reranker: test qui charge le vrai cross-encodeur (sauté s'il n'est pas dans le cache local)",
+]
+
+[tool.ruff]
+# Linter épinglé : une autre version de ruff fait échouer la commande (scripts/check.py, CI).
+required-version = "==0.15.2"

@@ -1,0 +1,131 @@
+{
+  "essai": false,
+  "mention": null,
+  "questions": 60,
+  "global": {
+    "exactes": "33 sur 51",
+    "fausses": "0 sur 51",
+    "refus_a_tort": "18 sur 51",
+    "refus_corrects": "6 sur 9",
+    "refus_mauvais_motif": "3 sur 9",
+    "reponses_a_refuser": "0 sur 9"
+  },
+  "par_type": {
+    "valeur": {
+      "exactes": "11 sur 19",
+      "fausses": "0 sur 19",
+      "refus_a_tort": "8 sur 19",
+      "refus_corrects": "0 sur 0",
+      "refus_mauvais_motif": "0 sur 0",
+      "reponses_a_refuser": "0 sur 0"
+    },
+    "comparaison": {
+      "exactes": "5 sur 8",
+      "fausses": "0 sur 8",
+      "refus_a_tort": "3 sur 8",
+      "refus_corrects": "0 sur 0",
+      "refus_mauvais_motif": "0 sur 0",
+      "reponses_a_refuser": "0 sur 0"
+    },
+    "classement": {
+      "exactes": "5 sur 6",
+      "fausses": "0 sur 6",
+      "refus_a_tort": "1 sur 6",
+      "refus_corrects": "0 sur 0",
+      "refus_mauvais_motif": "0 sur 0",
+      "reponses_a_refuser": "0 sur 0"
+    },
+    "evolution": {
+      "exactes": "8 sur 10",
+      "fausses": "0 sur 10",
+      "refus_a_tort": "2 sur 10",
+      "refus_corrects": "0 sur 0",
+      "refus_mauvais_motif": "0 sur 0",
+      "reponses_a_refuser": "0 sur 0"
+    },
+    "agregat": {
+      "exactes": "4 sur 8",
+      "fausses": "0 sur 8",
+      "refus_a_tort": "4 sur 8",
+      "refus_corrects": "0 sur 0",
+      "refus_mauvais_motif": "0 sur 0",
+      "reponses_a_refuser": "0 sur 0"
+    },
+    "refus": {
+      "exactes": "0 sur 0",
+      "fausses": "0 sur 0",
+      "refus_a_tort": "0 sur 0",
+      "refus_corrects": "6 sur 9",
+      "refus_mauvais_motif": "3 sur 9",
+      "reponses_a_refuser": "0 sur 9"
+    }
+  },
+  "erreurs": {
+    "valeur": {
+      "mot non compris": [
+        "S021",
+        "S022",
+        "S024",
+        "S025",
+        "S026",
+        "S028",
+        "S029",
+        "S030"
+      ]
+    },
+    "comparaison": {
+      "mot non compris": [
+        "S033",
+        "S034",
+        "S036"
+      ]
+    },
+    "classement": {
+      "mot non compris": [
+        "S038"
+      ]
+    },
+    "evolution": {
+      "mot non compris": [
+        "S044",
+        "S046"
+      ]
+    },
+    "agregat": {
+      "mot non compris": [
+        "S050",
+        "S051",
+        "S052"
+      ],
+      "autre": [
+        "S053"
+      ]
+    },
+    "refus": {
+      "refus au mauvais motif": [
+        "S055",
+        "S056",
+        "S057"
+      ]
+    }
+  },
+  "par_lot": {
+    "réglage": {
+      "exactes": "17 sur 17",
+      "fausses": "0 sur 17",
+      "refus_a_tort": "0 sur 17",
+      "refus_corrects": "3 sur 3",
+      "refus_mauvais_motif": "0 sur 3",
+      "reponses_a_refuser": "0 sur 3"
+    },
+    "nouvelles": {
+      "exactes": "16 sur 34",
+      "fausses": "0 sur 34",
+      "refus_a_tort": "18 sur 34",
+      "refus_corrects": "3 sur 6",
+      "refus_mauvais_motif": "3 sur 6",
+      "reponses_a_refuser": "0 sur 6"
+    }
+  },
+  "bonne_serie_proposee": "17 sur 17"
+}

@@ -1,0 +1,43 @@
+{
+  "reponse": {
+    "n_questions": 30,
+    "a_refuser": 2,
+    "refus_corrects": 2,
+    "refus_a_tort": 10,
+    "reponses_a_tort": 0,
+    "refus_par_motif": {
+      "réponse vide": 6,
+      "citations invalides": 1,
+      "abstention du LLM": 5
+    },
+    "refus_corrects_par_motif": {
+      "abstention du LLM": 2
+    },
+    "marqueurs_emis": 31,
+    "marqueurs_valides": 31,
+    "part_citations_valides": 1.0,
+    "generation_ms": {
+      "median": 25028.69524998823,
+      "p95": 43934.42437500926
+    }
+  },
+  "latency_ms": {
+    "dense": {
+      "p50": 122.66708299284801,
+      "p95": 6239.271000027657,
+      "n": 30
+    },
+    "generation": {
+      "p50": 25028.69524998823,
+      "p95": 43934.42437500926,
+      "n": 30
+    }
+  },
+  "machine": {
+    "cpu_model": "Apple M1",
+    "memory_gb": 8.0,
+    "os": "macOS-26.3-arm64-arm-64bit-Mach-O",
+    "ollama_version": "0.40.14",
+    "python_version": "3.13.5"
+  }
+}

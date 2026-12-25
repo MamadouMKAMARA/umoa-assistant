@@ -1,0 +1,57 @@
+id,question,module_attendu,parties_attendues,lot
+Q001,À partir de quel montant un casino doit-il vérifier l'identité d'un joueur qui achète des jetons ?,textes,,reglage
+Q002,Un client verse 20 millions de FCFA en espèces dans une banque. La banque doit-elle déclarer cette opération à la CENTIF ?,textes,,reglage
+Q003,À partir de quel montant une ONG doit-elle signaler les dons qu'elle reçoit ?,textes,,reglage
+Q004,Un bijoutier encaisse régulièrement des paiements en espèces. À partir de quel montant est-il soumis aux obligations LBC/FT ?,textes,,reglage
+Q005,Quel seuil la décision n° 021 fixe-t-elle pour l'application de l'article 72 de la Loi uniforme ?,textes,,reglage
+Q006,Qu'est-ce qu'un bénéficiaire effectif dans le cas d'une société ?,textes,,reglage
+Q007,"Quand la loi uniforme exige d'agir « sans délai », de combien de temps dispose-t-on ?",textes,,reglage
+Q008,Quelle obligation impose l'article 72 de la loi uniforme et à partir de quel montant s'applique-t-elle ?,textes,,reglage
+Q009,Une agence immobilière est-elle soumise aux obligations de lutte contre le blanchiment ?,textes,,reglage
+Q010,À partir de quel montant est-il interdit de payer en espèces l'achat d'un bien immobilier ?,textes,,reglage
+Q011,"Dans quel délai une banque doit-elle transmettre son rapport annuel sur son dispositif de lutte contre le blanchiment, et à qui ?",textes,,reglage
+Q012,"Dans une banque, qui doit autoriser l'entrée en relation d'affaires avec une personnalité politique ?",textes,,reglage
+Q013,À quelle fréquence un bureau de change doit-il faire examiner l'efficacité de son système d'information ?,textes,,reglage
+Q014,L'instruction n° 007-09-2017 de la BCEAO sur la lutte contre le blanchiment est-elle toujours en vigueur ?,textes,,reglage
+Q015,Dans quel délai un agréé de change manuel doit-il déclarer à la BCEAO ses opérations d'achat et de vente de devises ?,textes,,reglage
+Q016,Quelles informations une banque doit-elle collecter pour identifier un client personne physique ?,textes,,reglage
+Q017,Ma facture d'électricité date de quatre mois : peut-elle servir de justificatif de domicile pour ouvrir un compte ?,textes,,reglage
+Q018,Un client présente un passeport rédigé en anglais. La banque doit-elle exiger une traduction ?,textes,,reglage
+Q019,"Lors d'une ouverture de compte à distance, à partir de quand le client peut-il faire sa première transaction ?",textes,,reglage
+Q020,Que doit faire une banque si la liste des bénéficiaires effectifs fournie par un client ne correspond pas au registre officiel ?,textes,,reglage
+Q021,Les Fintech sont-elles soumises à l'instruction de la BCEAO sur l'organisation et le contrôle interne en matière de LBC/FT ?,textes,,reglage
+Q022,Un agréé de change manuel doit-il faire examiner son système d'information chaque année ?,textes,,reglage
+Q023,Quel texte l'instruction n° 007-09-2017 de la BCEAO avait-elle elle-même remplacé ?,textes,,reglage
+Q024,"À qui une banque doit-elle transmettre son rapport annuel sur la lutte contre le blanchiment, et dans quel délai ?",textes,,reglage
+Q025,Quel est le taux directeur actuel de la BCEAO ?,textes,,reglage
+Q026,"Un client fait plusieurs dépôts en espèces dans la même journée à sa banque, pour un total de 12 millions de FCFA. La banque doit-elle l'identifier, et comment ?",textes,,reglage
+Q027,Que doit faire une banque avant d'ouvrir un compte à un ministre d'un pays étranger ?,textes,,reglage
+Q028,Les plateformes d'échange de cryptomonnaies sont-elles concernées par la réglementation anti-blanchiment de l'UMOA ?,textes,,reglage
+Q029,Une banque a fait une déclaration de soupçon sur un client. Peut-elle en informer ce client ?,textes,,reglage
+Q030,Quel est le ratio de solvabilité minimum imposé aux banques de l'UMOA ?,textes,,reglage
+S001,Quel a été le taux d'inflation moyen au Sénégal en 2023 ?,chiffres,,reglage
+S002,À combien s'élevait le PIB nominal de la Côte d'Ivoire en 2024 ?,chiffres,,reglage
+S003,Quelle était la croissance réelle de l'économie malienne en 2020 ?,chiffres,,reglage
+S004,Combien de déposants comptait la microfinance au Togo en 2022 ?,chiffres,,reglage
+S005,Quel était le cours moyen du dollar américain en francs CFA en 2024 ?,chiffres,,reglage
+S006,Quel était le taux d'inflation en glissement annuel au Niger en juin 2024 ?,chiffres,,reglage
+S007,Quel était le taux marginal des injections de liquidité de la BCEAO en octobre 2025 ?,chiffres,,reglage
+S008,Lequel du Bénin ou du Togo avait le taux de bancarisation strict des adultes le plus élevé en 2024 ?,chiffres,,reglage
+S009,L'inflation moyenne de 2022 a-t-elle été plus forte au Burkina Faso ou au Mali ?,chiffres,,reglage
+S010,"Entre le Niger et le Sénégal, quel pays avait les recettes fiscales les plus faibles en pourcentage du PIB en 2024 ?",chiffres,,reglage
+S011,Quel pays de l'UEMOA a eu la plus forte croissance réelle du PIB en 2024 ?,chiffres,,reglage
+S012,Quels sont les trois pays de l'UEMOA au PIB nominal le plus élevé en 2024 ?,chiffres,,reglage
+S013,Quel pays de l'Union avait le taux d'investissement le plus élevé en 2023 ?,chiffres,,reglage
+S014,De combien de points le taux de bancarisation strict des adultes en Côte d'Ivoire a-t-il progressé entre 2015 et 2024 ?,chiffres,,reglage
+S015,Donne les valeurs du PIB nominal du Togo de 2021 à 2024.,chiffres,,reglage
+S016,Quelle est la moyenne simple des taux d'inflation annuels moyens de la Guinée-Bissau de 2021 à 2023 ?,chiffres,,reglage
+S017,Quel a été le produit net bancaire cumulé des banques du Sénégal et du Mali en 2020 ?,chiffres,,reglage
+S018,Que représentaient les créances sur les autres secteurs en pourcentage du PIB dans l'UEMOA en 2024 ?,chiffres,,reglage
+S019,Combien de déposants comptait la microfinance au Mali en 2024 ?,chiffres,,reglage
+S020,Quelle amende risque une banque qui ne déclare pas une opération suspecte ?,textes,,reglage
+M001,"Combien de comptes de monnaie électronique au Sénégal en 2022, et que faut-il vérifier pour en ouvrir un ?",mixte,"chiffres=Combien de comptes de monnaie électronique au Sénégal en 2022 | textes=Combien de comptes de monnaie électronique au Sénégal en 2022, et que faut-il vérifier pour en ouvrir un ?",reglage
+M002,"Quel a été le taux d'inflation au Mali en 2023, et à partir de quel montant un paiement en espèces est-il interdit ?",mixte,chiffres=Quel a été le taux d'inflation au Mali en 2023 | textes=À partir de quel montant un paiement en espèces est-il interdit ?,reglage
+M003,Quel est le produit net bancaire des banques du Togo en 2020 ; dans quel délai une banque transmet-elle son rapport annuel sur le blanchiment ?,mixte,chiffres=Quel est le produit net bancaire des banques du Togo en 2020 | textes=Dans quel délai une banque transmet-elle son rapport annuel sur le blanchiment ?,reglage
+M004,À qui une banque doit-elle déclarer une opération suspecte ? Et quel était le nombre de déposants de la microfinance au Niger en 2021 ?,mixte,chiffres=Quel était le nombre de déposants de la microfinance au Niger en 2021 ? | textes=À qui une banque doit-elle déclarer une opération suspecte ?,reglage
+M005,"Quel pays de l'UEMOA avait le taux de bancarisation le plus élevé en 2022, et quelles informations faut-il collecter pour identifier un client ?",mixte,chiffres=Quel pays de l'UEMOA avait le taux de bancarisation le plus élevé en 2022 | textes=Quelles informations faut-il collecter pour identifier un client ?,reglage
+M006,Combien de points de service la microfinance avait-elle au Burkina Faso en 2021 et quelles sanctions risque une institution de microfinance qui manque à ses obligations de vigilance ?,mixte,chiffres=Combien de points de service la microfinance avait-elle au Burkina Faso en 2021 et quelles sanctions risque une institution de microfinance qui manque à ses obligations de vigilance ? | textes=Combien de points de service la microfinance avait-elle au Burkina Faso en 2021 et quelles sanctions risque une institution de microfinance qui manque à ses obligations de vigilance ?,reglage
