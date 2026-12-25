@@ -260,7 +260,7 @@ Format : contexte → décision → raisons → conséquences.
 
 ## D-021 : Licence MIT pour le code publié, avec une note sur PyMuPDF (AGPL)
 
-- **Statut** : acceptée (18 décembre 2026), choix de l'auteur.
+- **Statut** : suspendue le 25 décembre 2026, choix de l'auteur : `LICENSE` est retiré, une licence sera choisie plus tard. Acceptée le 18 décembre 2026. La note sur PyMuPDF reste valable.
 - **Contexte** : le code part dans un dépôt public. Il dépend de PyMuPDF (`requirements.txt`), distribué sous licence AGPL-3.0 ou sous licence commerciale. L'AGPL impose à qui distribue un programme qui l'intègre, ou l'offre comme service en réseau, d'en publier le code sous la même licence.
 - **Décision** : le code du dépôt est sous licence MIT (`LICENSE`, titulaire Mamadou Kamara, 2026). Le README public contient une note : PyMuPDF n'est pas inclus dans le dépôt, il est installé par `pip` et reste sous AGPL-3.0 ; qui redistribue le projet avec PyMuPDF, ou le met en ligne comme service, doit respecter les conditions de PyMuPDF (ou remplacer cette dépendance).
 - **Raisons** : MIT est la licence la plus simple à lire et à réutiliser pour un dépôt de démonstration ; le dépôt ne contient aucune ligne de PyMuPDF, seulement un appel à la bibliothèque. La note rend la tension visible au lieu de la cacher.

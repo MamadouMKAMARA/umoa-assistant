@@ -139,6 +139,6 @@ CI (GitHub Actions, CPU, Python 3.13) runs the unit tests. On my machine, withou
 
 ## License
 
-The code is under the MIT License ([LICENSE](LICENSE)). It depends on PyMuPDF, which is not included in this repository: it is installed by `pip` and distributed under the AGPL-3.0 (or a commercial license). If you redistribute this project together with PyMuPDF, or offer it as a network service, you must comply with PyMuPDF's license or replace that dependency.
+No license has been chosen for this code yet: you can read it here, but please ask me before reusing it. It depends on PyMuPDF, which is not included in this repository: it is installed by `pip` and distributed under the AGPL-3.0 (or a commercial license). If you redistribute this project together with PyMuPDF, or offer it as a network service, you must comply with PyMuPDF's license or replace that dependency.
 
 The regulatory texts belong to their issuers (BCEAO, UMOA Council of Ministers); they are not reproduced here, only referenced by their public URL. The statistics come from the BCEAO's public EDEN database; `corpus/stats/reserves.csv` lists the source values this project leaves out, with the reason for each. The interface uses the PT Sans, PT Sans Narrow and PT Serif fonts (ParaType).
